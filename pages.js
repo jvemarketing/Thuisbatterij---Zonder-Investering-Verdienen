@@ -53,6 +53,14 @@ const WIJ_VERGELIJKEN_CONSENT_LINKS = {
     consentOptOutURL: 'https://wij-vergelijken.nl/toestemming-intrekken/',
 };
 
+// Asana task 1221086444834961: VLO relaunch. /, /1 and /2 use the /wijvergelijkenv2
+// question flow and post to its Databowl campaign (1057), which has the fields for
+// the new questions.
+const VLO_RELAUNCH_FLOW = {
+    surveyFlow: 'energie-2026',
+    databowlCid: '1057',
+};
+
 const pages = [
     {
         name: 'vaste-lasten-onderzoek',
@@ -85,12 +93,15 @@ const pages = [
             partnerFooter: null,
             databowlCid: '925',
             databowlSid: '34',
+            // Asana task 1221086444834961: 'energie-2026' swaps in the /wijvergelijkenv2
+            // question flow on vaste-lasten/index; null keeps the original flow.
+            surveyFlow: null,
         },
         routes: [
             {
                 path: '/',
                 view: 'vaste-lasten/index',
-                routeViewData: { ...WIJ_VERGELIJKEN_CONSENT_LINKS },
+                routeViewData: { ...WIJ_VERGELIJKEN_CONSENT_LINKS, ...VLO_RELAUNCH_FLOW },
             },
             {
                 path: '/energiecrisis',
@@ -102,6 +113,7 @@ const pages = [
                 view: 'vaste-lasten/index',
                 routeViewData: {
                     ...WIJ_VERGELIJKEN_CONSENT_LINKS,
+                    ...VLO_RELAUNCH_FLOW,
                     customPrizes: [
                         { id: 'albert-heijn', name: 'Albert Heijn Cadeaukaart', shortName: 'Albert Heijn', val: '€500', img: '/vaste-lasten/img/albert-heijn-cadeaukaart.png' },
                         { id: 'jumbo',        name: 'Jumbo Cadeaukaart',        shortName: 'Jumbo',        val: '€500', img: '/vaste-lasten/img/jumbo-cadeaukaart.png' },
@@ -117,6 +129,7 @@ const pages = [
                 view: 'vaste-lasten/index',
                 routeViewData: {
                     ...WIJ_VERGELIJKEN_CONSENT_LINKS,
+                    ...VLO_RELAUNCH_FLOW,
                     customPrizes: [
                         { id: 'bijenkorf',    name: 'Bijenkorf Cadeaukaart',   shortName: 'Bijenkorf',   val: '€500', img: '/vaste-lasten/img/bijenkorf-cadeaukaart.png' },
                         { id: 'zalando',      name: 'Zalando Cadeaukaart',     shortName: 'Zalando',     val: '€500', img: '/vaste-lasten/img/zalando-cadeaukaart.png' },

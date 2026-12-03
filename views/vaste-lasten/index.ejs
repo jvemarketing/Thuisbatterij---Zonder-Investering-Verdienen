@@ -298,7 +298,7 @@ const prizes = (typeof customPrizes !== 'undefined' && customPrizes) ? customPri
                 <div class="step-item">
                     <div class="step-num">1</div>
                     <div class="step-label">Beantwoord vragen</div>
-                    <div class="step-sub">11 korte vragen over je energiegebruik</div>
+                    <div class="step-sub"><%= surveyFlow === 'energie-2026' ? 10 : 11 %> korte vragen over je energiegebruik</div>
                 </div>
                 <div class="step-item">
                     <div class="step-num">2</div>
@@ -454,7 +454,7 @@ const prizes = (typeof customPrizes !== 'undefined' && customPrizes) ? customPri
     <div class="bottom-cta-section">
         <div class="container">
             <h2>Doe nu mee &amp; win altijd!</h2>
-            <p>Beantwoord 11 korte vragen en maak kans op mooie prijzen.<br>Plus: jij krijgt <strong>sowieso</strong>
+            <p>Beantwoord <%= surveyFlow === 'energie-2026' ? 10 : 11 %> korte vragen en maak kans op mooie prijzen.<br>Plus: jij krijgt <strong>sowieso</strong>
                 een gratis cadeau na deelname!</p>
             <button class="cta-btn" onclick="startSurvey()" style="margin:0 auto;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -860,6 +860,12 @@ const prizes = (typeof customPrizes !== 'undefined' && customPrizes) ? customPri
         energieleverancier:      "f_1172_energieleverancier",
         verder_isoleren:         "f_1167_verder_isoleren",
         internet_provider:       "f_1420_internet_provider",
+        // Questions only in the /wijvergelijkenv2 flow (campaign 1057 fields)
+        verwarming:              "f_1750_verwarming",
+        type_contract:           "f_1751_type_contract",
+        maandbedrag_verhoogd:    "f_1752_maandbedrag_verhoogd",
+        contract_afloop:         "f_1753_contract_afloop",
+        zorgen_winter:           "f_1754_zorgen_winter",
         // DOI timestamps
         doi_sent_time:           "f_399_doi_sent_time",
         doi_confirmed_time:      "f_400_doi_confirmed_time",
@@ -907,6 +913,91 @@ const prizes = (typeof customPrizes !== 'undefined' && customPrizes) ? customPri
     // branch: {answer: questionObject} — injects sub-question after this one when answer matches
     // r: response text shown briefly before auto-advancing (null = advance immediately)
 
+    <% if (surveyFlow === 'energie-2026') { %>
+    // Same question flow as /wijvergelijkenv2 (Asana task 1221086444834961), set per route
+    // in pages.js. Its answers use the campaign 1057 fields in LEAD_FIELD_MAP.
+    const BASE_QUESTIONS = [
+        // ── Blok 1 · Warm-up ──
+        {
+            id: 'lampen_aan_staan', ic: 'bulb', label: 'Vraag 1', type: 'single',
+            img: '/vaste-lasten/img/vraag-1.jpg',
+            q: 'Laat je wel eens lampen aan staan als je een kamer verlaat?',
+            o: [{ic: 'lightning', l: 'Ja, regelmatig'}, {ic: 'lightning', l: 'Soms'}, {ic: 'lightning', l: 'Nee, nooit'}],
+            r: null, k: 'lampen'
+        },
+        {
+            id: 'kookwijze', ic: 'cook', label: 'Vraag 2', type: 'single',
+            img: '/vaste-lasten/img/koken.jpg',
+            q: 'Waar kook je op?',
+            o: [{ic: 'flame', l: 'Gas'}, {ic: 'plug', l: 'Elektrisch'}, {ic: 'lightning', l: 'Inductie'}],
+            r: null, k: 'koken'
+        },
+        {
+            id: 'verwarming', ic: 'warmth', label: 'Vraag 3', type: 'single',
+            img: '/vaste-lasten/img/woning.jpg',
+            q: 'Hoe verwarm je je woning?',
+            o: [{ic: 'flame', l: 'Cv-ketel op gas'}, {ic: 'building', l: 'Stadsverwarming'}, {ic: 'plug', l: 'Warmtepomp'}, {ic: 'lightning', l: 'Anders'}],
+            r: null, k: 'verwarming'
+        },
+        // ── Blok 2 · Je woning ──
+        {
+            id: 'koop_of_huur', ic: 'key', label: 'Vraag 4', type: 'single',
+            img: '/vaste-lasten/img/koophuis.jpg',
+            q: 'Woon je in een koop- of huurwoning?',
+            o: [{ic: 'key', l: 'Koopwoning'}, {ic: 'building', l: 'Huurwoning'}],
+            r: null, k: 'hurkoop'
+        },
+        {
+            id: 'heeft_zonnepanelen', ic: 'sun', label: 'Vraag 5', type: 'single',
+            img: '/vaste-lasten/img/zonnepanelen.jpg',
+            q: 'Heb je zonnepanelen?',
+            o: [{ic: 'sun', l: 'Ja'}, {ic: 'lightning', l: 'Nee'}],
+            r: null, k: 'zon'
+        },
+        // ── Blok 3 · Je contract ──
+        {
+            id: 'type_contract', ic: 'lightning', label: 'Vraag 6', type: 'single',
+            img: '/vaste-lasten/img/energieleverancier.jpg',
+            q: 'Wat voor energiecontract heb je?',
+            o: [{ic: 'lightning', l: 'Vast'}, {ic: 'lightning', l: 'Variabel'}, {ic: 'lightning', l: 'Dynamisch'}, {ic: 'lightning', l: 'Weet ik niet'}],
+            r: null, k: 'contract'
+        },
+        {
+            id: 'maandbedrag_verhoogd', ic: 'lightning', label: 'Vraag 7', type: 'single',
+            img: '/vaste-lasten/img/maandbedrag.jpg',
+            q: 'Is je maandbedrag het afgelopen jaar verhoogd?',
+            o: [{ic: 'lightning', l: 'Ja, flink'}, {ic: 'lightning', l: 'Ja, een beetje'}, {ic: 'lightning', l: 'Nee'}, {ic: 'lightning', l: 'Weet ik niet'}],
+            r: null, k: 'maandbedrag'
+        },
+        {
+            id: 'contract_afloop', ic: 'key', label: 'Vraag 8', type: 'single',
+            img: '/vaste-lasten/img/contract-afloop.jpg',
+            q: 'Wanneer loopt je huidige contract af?',
+            o: [{ic: 'lightning', l: 'Binnen 3 maanden'}, {ic: 'lightning', l: 'Binnen een jaar'}, {ic: 'lightning', l: 'Later'}, {ic: 'lightning', l: 'Het is al afgelopen'}, {ic: 'lightning', l: 'Weet ik niet'}],
+            r: null, k: 'afloop'
+        },
+        {
+            id: 'zorgen_winter', ic: 'warmth', label: 'Vraag 9', type: 'single',
+            img: '/vaste-lasten/img/gezinsamenstelling.jpg',
+            q: 'Maak je je zorgen over je energiekosten deze winter?',
+            o: [{ic: 'lightning', l: 'Ja'}, {ic: 'lightning', l: 'Een beetje'}, {ic: 'lightning', l: 'Nee'}],
+            r: null, k: 'zorgen'
+        },
+        {
+            id: 'energieleverancier', ic: 'lightning', label: 'Vraag 10', type: 'dropdown',
+            img: '/vaste-lasten/img/energieleverancier.jpg',
+            q: 'Bij welke energieleverancier zit je?',
+            options: [
+                'Vattenfall', 'Eneco', 'Essent', 'Budget Energie', 'Greenchoice',
+                'Nuon', 'Oxxio', 'Energie Concurrent', 'DELTA Energie', 'Vandebron',
+                'Pure Energie', 'Next Energy', 'Powerpeers', 'Windcentrale',
+                'Tibber', 'Frank Energie', 'Octopus Energy', 'Mega Energie',
+                'Atoom', 'BAS Nederland', 'Anders'
+            ],
+            r: null, k: 'leverancier'
+        }
+    ];
+    <% } else { %>
     const BASE_QUESTIONS = [
         // ── 1 ─────────────────────────────────────────────────────────
         {
@@ -1135,6 +1226,7 @@ const prizes = (typeof customPrizes !== 'undefined' && customPrizes) ? customPri
             k: 'internet'
         }
     ];
+    <% } %>
 
     // ── GIFT DATA (generated from server-side prizes array) ─────────
     const GIFTS = <%- JSON.stringify(prizes.reduce(function(acc, p) {
