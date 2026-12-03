@@ -96,6 +96,9 @@ const pages = [
             // Asana task 1221086444834961: 'energie-2026' swaps in the /wijvergelijkenv2
             // question flow on vaste-lasten/index; null keeps the original flow.
             surveyFlow: null,
+            // Hides the "i.s.m. Wij Vergelijken" logo and the energy supplier logos on
+            // vaste-lasten/energie-2026-v2.
+            unbranded: false,
         },
         routes: [
             {
@@ -190,6 +193,19 @@ const pages = [
                     privacyURL: 'https://wij-vergelijken.nl/privacy-policy/',
                     termsURL: 'https://wij-vergelijken.nl/algemene-voorwaarden/',
                     optOutURL: 'https://wij-vergelijken.nl/toestemming-intrekken/',
+                },
+            },
+            {
+                // Unbranded JVE version of the /wijvergelijkenv2 landing page — Asana task
+                // 1221086444834961. No Wij Vergelijken name or logo and no supplier logos;
+                // privacy, terms and opt-out stay on vastelastenonderzoek.nl's own pages
+                // (the defaults above).
+                path: '/v2',
+                view: 'vaste-lasten/energie-2026-v2',
+                routeViewData: {
+                    databowlCid: '1057',
+                    partnerName: 'Vaste Lasten Onderzoek',
+                    unbranded: true,
                 },
             },
             {
