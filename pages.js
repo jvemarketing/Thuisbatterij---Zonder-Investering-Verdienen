@@ -96,9 +96,6 @@ const pages = [
             // Asana task 1221086444834961: 'energie-2026' swaps in the /wijvergelijkenv2
             // question flow on vaste-lasten/index; null keeps the original flow.
             surveyFlow: null,
-            // Hides the "i.s.m. Wij Vergelijken" logo and the energy supplier logos on
-            // vaste-lasten/energie-2026-v2.
-            unbranded: false,
         },
         routes: [
             {
@@ -196,16 +193,28 @@ const pages = [
                 },
             },
             {
-                // Unbranded JVE version of the /wijvergelijkenv2 landing page — Asana task
-                // 1221086444834961. No Wij Vergelijken name or logo and no supplier logos;
-                // privacy, terms and opt-out stay on vastelastenonderzoek.nl's own pages
-                // (the defaults above).
+                // Unbranded JVE version of the /wijvergelijkenv2 page — Asana task
+                // 1221086444834961. No Wij Vergelijken name or logo, no supplier logos,
+                // its own prizes and text; privacy, terms and opt-out are JVE's own
+                // pages on this domain (the defaults above).
                 path: '/v2',
-                view: 'vaste-lasten/energie-2026-v2',
+                view: 'vaste-lasten/energie-2026-jve',
                 routeViewData: {
                     databowlCid: '1057',
                     partnerName: 'Vaste Lasten Onderzoek',
-                    unbranded: true,
+                },
+            },
+            {
+                // Same as /v2 with a winter / Noodfonds Energie hero text.
+                path: '/v3',
+                view: 'vaste-lasten/energie-2026-jve',
+                routeViewData: {
+                    databowlCid: '1057',
+                    partnerName: 'Vaste Lasten Onderzoek',
+                    heroParagraphs: [
+                        'Nu het winter is en de verwarming vaker aanstaat, lopen de kosten hard op. Stroom is het afgelopen jaar ruim 22% duurder geworden, gas ruim 32%. Dat is bijna €440 per jaar extra.',
+                        'Bereid je nu voor op de prijsstijgingen in het nieuwe jaar. Mogelijk kom je in aanmerking voor het Noodfonds Energie én je kunt direct besparen. Vergelijk de beste tarieven met de gratis tariefcheck van het Vaste Lasten Onderzoek. Een adviseur zoekt direct voor je uit hoe jij minder betaalt.',
+                    ],
                 },
             },
             {

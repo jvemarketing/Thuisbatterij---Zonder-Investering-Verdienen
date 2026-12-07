@@ -43,10 +43,8 @@ const prizes = (typeof customPrizes !== 'undefined' && customPrizes) ? customPri
         <div class="nav-inner">
             <div class="nav-logo nav-logo-pair">
                 <img src="<%= logo.src %>" alt="<%= logo.alt %>" class="nlp-vlo">
-                <% if (!unbranded) { %>
                 <span class="nlp-ism">i.s.m.</span>
                 <img src="/vaste-lasten/img/wij-vergelijken.png" alt="Wij Vergelijken" class="nlp-wv">
-                <% } %>
             </div>
             <div class="nav-right">
                 <div class="nav-badge">
@@ -484,7 +482,6 @@ const prizes = (typeof customPrizes !== 'undefined' && customPrizes) ? customPri
     </div>
     <% } %>
 
-    <% if (!unbranded) { %>
     <!-- LOGO BANNER -->
     <div class="logo-band">
         <div class="container">
@@ -499,7 +496,6 @@ const prizes = (typeof customPrizes !== 'undefined' && customPrizes) ? customPri
             </div>
         </div>
     </div>
-    <% } %>
 
     <!-- FAQ -->
     <div class="sec sec-white">
